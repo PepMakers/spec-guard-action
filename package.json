@@ -1,0 +1,10 @@
+{
+  "name": "@spec-guard/action",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "../../../ci-radar/apps/web/node_modules/.bin/tsc -p tsconfig.build.json",
+    "test": "node --test dist/test/*.test.js",
+    "test:local": "node dist/src/index.js --demo"
+  }
+}

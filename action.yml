@@ -1,0 +1,52 @@
+name: "SpecGuard - OpenAPI Breaking Change & Drift Guard"
+description: "Catch OpenAPI 3.x breaking changes and contract drift in every PR with zero dependencies."
+author: "PepMakers"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  base-spec:
+    description: "Path to the base OpenAPI 3.x spec file (JSON or YAML). Optional when base-ref is used."
+    required: false
+    default: ""
+  head-spec:
+    description: "Path to the head OpenAPI 3.x spec file (JSON or YAML)."
+    required: false
+    default: "openapi.yaml"
+  base-ref:
+    description: "Git ref to read the base spec from when base-spec is omitted (e.g. origin/main)."
+    required: false
+    default: ""
+  fail-on-breaking:
+    description: "Fail the workflow step when breaking changes are detected (true/false)."
+    required: false
+    default: "true"
+  post-summary:
+    description: "Write Markdown diff report to GitHub Job Summary (true/false)."
+    required: false
+    default: "true"
+  post-comment:
+    description: "Post or update a PR comment when running on pull_request (requires pull-requests: write)."
+    required: false
+    default: "false"
+  github-token:
+    description: "GitHub token used only when post-comment is true (defaults to GITHUB_TOKEN)."
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  status:
+    description: "Overall check status: breaking, warning, or safe"
+  breaking-count:
+    description: "Number of detected breaking changes"
+  warning-count:
+    description: "Number of detected warnings and drift hints"
+  safe-count:
+    description: "Number of detected safe additions"
+  has-breaking:
+    description: "Whether breaking changes were detected (true/false)"
+
+runs:
+  using: "node20"
+  main: "dist/src/index.js"
